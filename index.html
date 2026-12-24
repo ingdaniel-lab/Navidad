@@ -3,103 +3,335 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Feliz Navidad, Mel ❤️</title>
+<title>Una carta de Navidad para Mel ❤️</title>
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
 body {
-  min-height: 100vh; display: flex; justify-content: center; align-items: center;
-  padding: 25px; font-family: Georgia, serif;
-  background: radial-gradient(circle at top, #285b43, #071d18 75%);
-  color: white; overflow-x: hidden;
+  min-height: 100vh;
+  padding: 28px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  color: #fff8e8;
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(ellipse at 50% 10%, rgba(48,105,72,.7), transparent 55%),
+    linear-gradient(145deg, #061b15, #123b2b 55%, #061710);
 }
-.christmas-card {
-  position: relative; max-width: 520px; width: 100%; padding: 40px 28px;
-  text-align: center; background: rgba(255,255,255,.09);
-  border: 2px solid #d9b86c; border-radius: 25px;
-  box-shadow: 0 0 35px rgba(255,215,120,.2); backdrop-filter: blur(8px);
-  animation: appear 1.5s ease; z-index: 2;
-}
-.stars { font-size: 25px; margin-bottom: 25px; animation: sparkle 2s infinite alternate; }
-.small-title { color: #e9d49b; letter-spacing: 4px; font-size: 11px; margin-bottom: 18px; }
-h1 { font-size: clamp(36px, 9vw, 55px); line-height: 1.2; color: #fff6df; text-shadow: 0 0 15px #d6ae58; }
-h1 span { color: #f2c66d; font-style: italic; }
-.tree { font-size: 105px; margin: 20px 0; animation: sway 3s ease-in-out infinite; filter: drop-shadow(0 0 15px gold); }
-.message { font-size: 17px; line-height: 1.8; color: #fff4dc; margin: 15px auto; }
-.signature { color: #f3cf83; font-style: italic; margin: 25px 0; }
-button {
-  padding: 15px 28px; background: linear-gradient(135deg,#d5a64e,#ffe6a0);
-  border: none; border-radius: 30px; color: #38230c; font-size: 16px;
-  font-weight: bold; cursor: pointer; box-shadow: 0 0 20px #d5a64e;
-  transition: transform .3s;
-}
-button:hover { transform: scale(1.08); }
-button:disabled { cursor: default; opacity: .9; }
-.hidden { display: none; }
-#surprise {
-  margin-top: 25px; padding: 20px; border: 1px solid #e6c778;
-  border-radius: 15px; background: rgba(255,255,255,.08); animation: appear 1s ease;
-}
-#surprise h2 { color: #f5d58b; margin-bottom: 12px; }
-#surprise p { line-height: 1.7; }
-footer { font-size: 12px; color: #d8c99f; margin-top: 30px; }
+
 .snow {
-  position: fixed; inset: 0; pointer-events: none; z-index: 5;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .65;
+  z-index: 0;
   background-image:
-    radial-gradient(3px 3px at 20% 30%, white 99%, transparent),
-    radial-gradient(2px 2px at 70% 60%, white 99%, transparent),
-    radial-gradient(3px 3px at 45% 80%, white 99%, transparent),
-    radial-gradient(2px 2px at 90% 15%, white 99%, transparent);
-  background-size: 180px 180px; animation: snowfall 8s linear infinite;
+    radial-gradient(2px 2px at 20% 30%, #fff 99%, transparent),
+    radial-gradient(2px 2px at 70% 60%, #fff 99%, transparent),
+    radial-gradient(3px 3px at 45% 80%, #fff 99%, transparent),
+    radial-gradient(2px 2px at 90% 15%, #fff 99%, transparent);
+  background-size: 180px 180px;
+  animation: snowfall 10s linear infinite;
 }
-@keyframes snowfall { from { background-position: 0 0; } to { background-position: 0 500px; } }
-@keyframes sway { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
-@keyframes sparkle { from { opacity: .5; } to { opacity: 1; } }
-@keyframes appear { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+.scene {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 560px);
+  text-align: center;
+}
+
+.intro {
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.kicker {
+  color: #e8cf91;
+  letter-spacing: 4px;
+  font: 12px Arial, sans-serif;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: clamp(34px, 8vw, 52px);
+  line-height: 1.15;
+  color: #fff3d7;
+  text-shadow: 0 0 18px rgba(240,199,111,.35);
+}
+
+h1 span { color: #f1cb77; font-style: italic; }
+
+.intro-note {
+  margin: 15px 0 24px;
+  color: #f5e9cf;
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.envelope-wrap {
+  width: min(100%, 390px);
+  height: 255px;
+  margin: 0 auto 22px;
+  position: relative;
+  perspective: 1000px;
+}
+
+.envelope {
+  position: absolute;
+  inset: 28px 0 0;
+  border-radius: 12px;
+  background: #b83e3e;
+  box-shadow: 0 18px 45px rgba(0,0,0,.35);
+}
+
+.envelope::before, .envelope::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 0; height: 0;
+  border-style: solid;
+  z-index: 3;
+}
+
+.envelope::before {
+  left: 0;
+  border-width: 0 195px 145px 0;
+  border-color: transparent transparent #d85a50 transparent;
+}
+
+.envelope::after {
+  right: 0;
+  border-width: 145px 195px 0 0;
+  border-color: #ef7965 transparent transparent transparent;
+}
+
+.flap {
+  position: absolute;
+  top: 0; left: 0;
+  width: 0; height: 0;
+  border-left: 195px solid transparent;
+  border-right: 195px solid transparent;
+  border-top: 135px solid #f07866;
+  transform-origin: top center;
+  transition: transform .9s ease;
+  z-index: 5;
+}
+
+.seal {
+  position: absolute;
+  z-index: 6;
+  left: 50%; top: 108px;
+  transform: translateX(-50%);
+  width: 48px; height: 48px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  color: #fff1d4;
+  background: #9f252d;
+  border: 2px solid #f3cf8b;
+  font-size: 23px;
+  transition: opacity .35s ease;
+}
+
+.letter-preview {
+  position: absolute;
+  left: 7%; right: 7%;
+  bottom: 12px;
+  height: 190px;
+  padding: 18px;
+  color: #6a3a28;
+  background: #fff5df;
+  border-radius: 5px;
+  box-shadow: 0 3px 15px rgba(0,0,0,.2);
+  transition: transform 1s ease, bottom 1s ease;
+  z-index: 2;
+}
+
+.letter-preview p {
+  font-style: italic;
+  font-size: 17px;
+  margin-top: 25px;
+}
+
+.open-button, .back-button {
+  border: 1px solid #f4d58e;
+  border-radius: 30px;
+  padding: 14px 27px;
+  background: linear-gradient(135deg, #d3a34d, #ffe6a4);
+  color: #38230c;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 22px rgba(220,174,83,.3);
+  transition: transform .2s ease;
+}
+.open-button:hover, .back-button:hover { transform: translateY(-2px); }
+
+.scene.opening .flap { transform: rotateX(180deg); z-index: 1; }
+.scene.opening .seal { opacity: 0; }
+.scene.opening .letter-preview { transform: translateY(-125px); z-index: 4; }
+
+.intro.hide {
+  opacity: 0;
+  transform: translateY(-18px);
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+}
+
+.letter-page {
+  display: none;
+  opacity: 0;
+  transform: translateY(20px) scale(.98);
+  width: min(100%, 540px);
+  margin: 0 auto;
+  padding: clamp(26px, 6vw, 48px);
+  text-align: left;
+  color: #543923;
+  background:
+    linear-gradient(rgba(255,250,235,.94), rgba(255,245,220,.97)),
+    repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(167,129,82,.12) 32px);
+  border: 1px solid #e4c98f;
+  border-radius: 5px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.4);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.letter-page.show {
+  display: block;
+  animation: letterIn .8s ease forwards;
+}
+
+.letter-top {
+  text-align: center;
+  color: #a43c35;
+  font-size: 27px;
+  margin-bottom: 20px;
+}
+
+.letter-page h2 {
+  text-align: center;
+  color: #9b342f;
+  font-size: clamp(27px, 6vw, 36px);
+  margin-bottom: 25px;
+}
+
+.letter-page p {
+  font-size: 17px;
+  line-height: 1.9;
+  margin: 0 0 16px;
+}
+
+.letter-page .closing {
+  margin-top: 25px;
+  text-align: right;
+  color: #963a32;
+  font-style: italic;
+}
+
+.letter-page .signature {
+  text-align: right;
+  font-size: 22px;
+  color: #963a32;
+  margin-top: 8px;
+}
+
+.back-button {
+  display: block;
+  margin: 24px auto 0;
+}
+
+.footer {
+  margin-top: 22px;
+  color: #d9c79c;
+  font: 12px Arial, sans-serif;
+}
+
+@keyframes snowfall {
+  from { background-position: 0 0; }
+  to { background-position: 0 500px; }
+}
+@keyframes letterIn {
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 420px) {
+  .envelope-wrap { height: 230px; }
+  .flap {
+    border-left-width: calc(min(50vw, 195px));
+    border-right-width: calc(min(50vw, 195px));
+  }
+  .envelope::before { border-width: 0 calc(min(50vw, 195px)) 130px 0; }
+  .envelope::after { border-width: 130px calc(min(50vw, 195px)) 0 0; }
+}
 </style>
 </head>
 <body>
 <div class="snow"></div>
-<main class="christmas-card">
-  <div class="stars">✨ ❄️ ✨</div>
-  <p class="small-title">UNA SORPRESA ESPECIAL PARA</p>
-  <h1>¡Feliz Navidad,<br><span>Mel!</span> ❤️</h1>
-  <div class="tree">🎄</div>
-  <p class="message">
-    Que esta Navidad ilumine tu vida con mucha alegría, amor y felicidad.
-    Que todos tus sueños se hagan realidad y nunca te falten motivos para sonreír.
-  </p>
-  <p class="signature">Con mucho cariño ❤️</p>
-  <button id="giftButton" type="button">🎁 Abrir mi regalo</button>
-  <div id="surprise" class="hidden">
-    <h2>¡Eres una persona especial! ❤️</h2>
-    <p>Te deseo una Navidad maravillosa, Mel. ¡Nunca dejes de brillar! ✨</p>
-  </div>
-  <footer>Con cariño, en esta Navidad ✨</footer>
+
+<main class="scene" id="scene">
+  <section class="intro" id="intro">
+    <p class="kicker">UNA SORPRESA HECHA CON CARIÑO</p>
+    <h1>Para ti, <span>Mel</span> ❤️</h1>
+    <p class="intro-note">Tengo una pequeña carta de Navidad para ti.<br>Ábrela cuando estés lista. ✨</p>
+
+    <div class="envelope-wrap" aria-label="Sobre navideño cerrado">
+      <div class="letter-preview"><p>Para Mel, con mucho cariño…</p></div>
+      <div class="envelope">
+        <div class="flap"></div>
+        <div class="seal">❤</div>
+      </div>
+    </div>
+
+    <button class="open-button" id="openLetter" type="button">💌 Abrir mi carta</button>
+    <p class="footer">Un pequeño detalle para esta Navidad 🎄</p>
+  </section>
+
+  <section class="letter-page" id="letterPage" aria-live="polite">
+    <div class="letter-top">✦ ❄ ✦</div>
+    <h2>¡Feliz Navidad, Mel! ❤️</h2>
+    <p>Querida Mel:</p>
+    <p>
+      Que esta Navidad ilumine tu vida con mucha alegría, amor y felicidad.
+      Deseo que cada día te regale motivos para sonreír, nuevas ilusiones
+      y momentos bonitos que guardes siempre en tu corazón.
+    </p>
+    <p>
+      Que nunca te falten fuerzas para cumplir tus sueños, personas que te
+      quieran de verdad y razones para seguir brillando tal como eres.
+    </p>
+    <p>
+      Gracias por ser una persona especial. Espero que pases una Navidad
+      llena de paz, cariño y cosas bonitas.
+    </p>
+    <p class="closing">Con mucho cariño,</p>
+    <p class="signature">❤️ Feliz Navidad ❤️</p>
+    <button class="back-button" id="backButton" type="button">↩ Volver al sobre</button>
+  </section>
 </main>
+
 <script>
-const giftButton = document.getElementById("giftButton");
-const surprise = document.getElementById("surprise");
-giftButton.addEventListener("click", function () {
-  surprise.classList.remove("hidden");
-  giftButton.textContent = "❤️ ¡Feliz Navidad, Mel!";
-  giftButton.disabled = true;
-  for (let i = 0; i < 30; i++) {
-    const emoji = document.createElement("span");
-    emoji.textContent = ["❤️", "✨", "🎄", "❄️", "🎁"][Math.floor(Math.random() * 5)];
-    emoji.style.position = "fixed";
-    emoji.style.left = Math.random() * 100 + "vw";
-    emoji.style.top = "-30px";
-    emoji.style.fontSize = "25px";
-    emoji.style.zIndex = "9999";
-    emoji.style.pointerEvents = "none";
-    emoji.style.transition = "transform 3s linear, opacity 3s";
-    document.body.appendChild(emoji);
-    setTimeout(() => {
-      emoji.style.transform = "translateY(110vh) rotate(360deg)";
-      emoji.style.opacity = "0";
-    }, 50);
-    setTimeout(() => emoji.remove(), 3200);
-  }
+const scene = document.getElementById("scene");
+const intro = document.getElementById("intro");
+const letterPage = document.getElementById("letterPage");
+const openLetter = document.getElementById("openLetter");
+const backButton = document.getElementById("backButton");
+
+openLetter.addEventListener("click", () => {
+  scene.classList.add("opening");
+  openLetter.disabled = true;
+  window.setTimeout(() => {
+    intro.classList.add("hide");
+    letterPage.classList.add("show");
+  }, 950);
+});
+
+backButton.addEventListener("click", () => {
+  letterPage.classList.remove("show");
+  scene.classList.remove("opening");
+  intro.classList.remove("hide");
+  openLetter.disabled = false;
 });
 </script>
 </body>
