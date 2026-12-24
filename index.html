@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Navidad, Mel ❤️</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  min-height: 100vh; display: flex; justify-content: center; align-items: center;
+  padding: 25px; font-family: Georgia, serif;
+  background: radial-gradient(circle at top, #285b43, #071d18 75%);
+  color: white; overflow-x: hidden;
+}
+.christmas-card {
+  position: relative; max-width: 520px; width: 100%; padding: 40px 28px;
+  text-align: center; background: rgba(255,255,255,.09);
+  border: 2px solid #d9b86c; border-radius: 25px;
+  box-shadow: 0 0 35px rgba(255,215,120,.2); backdrop-filter: blur(8px);
+  animation: appear 1.5s ease; z-index: 2;
+}
+.stars { font-size: 25px; margin-bottom: 25px; animation: sparkle 2s infinite alternate; }
+.small-title { color: #e9d49b; letter-spacing: 4px; font-size: 11px; margin-bottom: 18px; }
+h1 { font-size: clamp(36px, 9vw, 55px); line-height: 1.2; color: #fff6df; text-shadow: 0 0 15px #d6ae58; }
+h1 span { color: #f2c66d; font-style: italic; }
+.tree { font-size: 105px; margin: 20px 0; animation: sway 3s ease-in-out infinite; filter: drop-shadow(0 0 15px gold); }
+.message { font-size: 17px; line-height: 1.8; color: #fff4dc; margin: 15px auto; }
+.signature { color: #f3cf83; font-style: italic; margin: 25px 0; }
+button {
+  padding: 15px 28px; background: linear-gradient(135deg,#d5a64e,#ffe6a0);
+  border: none; border-radius: 30px; color: #38230c; font-size: 16px;
+  font-weight: bold; cursor: pointer; box-shadow: 0 0 20px #d5a64e;
+  transition: transform .3s;
+}
+button:hover { transform: scale(1.08); }
+button:disabled { cursor: default; opacity: .9; }
+.hidden { display: none; }
+#surprise {
+  margin-top: 25px; padding: 20px; border: 1px solid #e6c778;
+  border-radius: 15px; background: rgba(255,255,255,.08); animation: appear 1s ease;
+}
+#surprise h2 { color: #f5d58b; margin-bottom: 12px; }
+#surprise p { line-height: 1.7; }
+footer { font-size: 12px; color: #d8c99f; margin-top: 30px; }
+.snow {
+  position: fixed; inset: 0; pointer-events: none; z-index: 5;
+  background-image:
+    radial-gradient(3px 3px at 20% 30%, white 99%, transparent),
+    radial-gradient(2px 2px at 70% 60%, white 99%, transparent),
+    radial-gradient(3px 3px at 45% 80%, white 99%, transparent),
+    radial-gradient(2px 2px at 90% 15%, white 99%, transparent);
+  background-size: 180px 180px; animation: snowfall 8s linear infinite;
+}
+@keyframes snowfall { from { background-position: 0 0; } to { background-position: 0 500px; } }
+@keyframes sway { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes sparkle { from { opacity: .5; } to { opacity: 1; } }
+@keyframes appear { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+<div class="snow"></div>
+<main class="christmas-card">
+  <div class="stars">✨ ❄️ ✨</div>
+  <p class="small-title">UNA SORPRESA ESPECIAL PARA</p>
+  <h1>¡Feliz Navidad,<br><span>Mel!</span> ❤️</h1>
+  <div class="tree">🎄</div>
+  <p class="message">
+    Que esta Navidad ilumine tu vida con mucha alegría, amor y felicidad.
+    Que todos tus sueños se hagan realidad y nunca te falten motivos para sonreír.
+  </p>
+  <p class="signature">Con mucho cariño ❤️</p>
+  <button id="giftButton" type="button">🎁 Abrir mi regalo</button>
+  <div id="surprise" class="hidden">
+    <h2>¡Eres una persona especial! ❤️</h2>
+    <p>Te deseo una Navidad maravillosa, Mel. ¡Nunca dejes de brillar! ✨</p>
+  </div>
+  <footer>Con cariño, en esta Navidad ✨</footer>
+</main>
+<script>
+const giftButton = document.getElementById("giftButton");
+const surprise = document.getElementById("surprise");
+giftButton.addEventListener("click", function () {
+  surprise.classList.remove("hidden");
+  giftButton.textContent = "❤️ ¡Feliz Navidad, Mel!";
+  giftButton.disabled = true;
+  for (let i = 0; i < 30; i++) {
+    const emoji = document.createElement("span");
+    emoji.textContent = ["❤️", "✨", "🎄", "❄️", "🎁"][Math.floor(Math.random() * 5)];
+    emoji.style.position = "fixed";
+    emoji.style.left = Math.random() * 100 + "vw";
+    emoji.style.top = "-30px";
+    emoji.style.fontSize = "25px";
+    emoji.style.zIndex = "9999";
+    emoji.style.pointerEvents = "none";
+    emoji.style.transition = "transform 3s linear, opacity 3s";
+    document.body.appendChild(emoji);
+    setTimeout(() => {
+      emoji.style.transform = "translateY(110vh) rotate(360deg)";
+      emoji.style.opacity = "0";
+    }, 50);
+    setTimeout(() => emoji.remove(), 3200);
+  }
+});
+</script>
+</body>
+</html>
